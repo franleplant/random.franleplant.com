@@ -28,6 +28,8 @@ The archive uses the first photo in alphabetical order. Text-only posts
 also work as a single file, like `content/mi-poema.md`.
 
 Run `make preview` to read drafts at <http://localhost:1313/>.
+This repository is public. Keep private drafts out of Git until you want to share them.
+
 Remove `draft: true` when ready. Posts dated in the future appear on
 the first build after their date in Buenos Aires.
 

@@ -2,7 +2,7 @@ HUGO := $(if $(wildcard .bin/hugo),.bin/hugo,hugo)
 
 .PHONY: preview new build publish
 preview:
-	$(HUGO) server --buildDrafts --buildFuture
+	$(HUGO) server --renderToMemory --buildDrafts --buildFuture
 
 new:
 	@test -n "$(slug)" || { echo "Usage: make new slug=my-title"; exit 1; }
