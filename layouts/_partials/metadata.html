@@ -1,0 +1,5 @@
+<div class="meta">
+  <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+  <span>{{ .Params.minutes | default .ReadingTime }} min read</span>
+  {{ if eq .Params.language "es" }}<span lang="es">Español</span>{{ else }}<span>English</span>{{ end }}
+</div>

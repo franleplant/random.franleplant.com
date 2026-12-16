@@ -1,0 +1,17 @@
+baseURL = "https://random.franleplant.com/"
+title = "Random Leplants"
+timeZone = "America/Argentina/Buenos_Aires"
+disableKinds = ["taxonomy", "term"]
+enableRobotsTXT = true
+
+[params]
+author = "franleplant"
+website = "https://franleplant.com/"
+description = "A blog by the multiple people I inhabit, in English and Spanish."
+descriptionES = "Un blog escrito por las múltiples personas que habito, en Ingles y en Español"
+
+[outputFormats.rss]
+baseName = "rss"
+
+[markup.goldmark.renderer]
+hardWraps = true

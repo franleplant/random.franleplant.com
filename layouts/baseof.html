@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  {{ $title := site.Title }}
+  {{ $summary := site.Params.description }}
+  {{ $image := "art/lotus.webp" | absURL }}
+  {{ if not .IsHome }}{{ $title = printf "%s · %s" .Title site.Title }}{{ end }}
+  {{ if .IsPage }}
+    {{ $summary = .Description | default (.Plain | htmlUnescape | truncate 155) }}
+    {{ with index (.Resources.ByType "image") 0 }}
+      {{ $image = .Permalink }}
+    {{ end }}
+    <meta property="og:type" content="article">
+    <meta property="article:published_time" content="{{ .Date.Format "2006-01-02" }}">
+  {{ else }}
+    <meta property="og:type" content="website">
+  {{ end }}
+  <title>{{ $title }}</title>
+  <meta name="author" content="{{ site.Params.author }}">
+  <meta name="description" content="{{ $summary }}">
+  <meta property="og:title" content="{{ $title }}">
+  <meta property="og:description" content="{{ $summary }}">
+  <meta property="og:image" content="{{ $image }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:site_name" content="{{ site.Title }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="/rss.xml">
+  <link rel="icon" href="/leaf.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  {{ with resources.Get "site.css" | minify | fingerprint }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
+  {{ with resources.Get "site.js" | minify | fingerprint }}<script src="{{ .RelPermalink }}"></script>{{ end }}
+</head>
+<body id="top">
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="bar">
+    {{ if .IsHome }}
+      <a class="signature" href="{{ site.Params.website }}"><img alt="" src="/leaf.svg" width="34" height="34">{{ site.Params.author }} {{ partial "icon.html" "external" }}</a>
+    {{ else }}
+      <a class="signature" href="/"><img alt="" src="/leaf.svg" width="34" height="34">Random <i>Leplants</i></a>
+    {{ end }}
+    <nav aria-label="Main">
+      {{ if not .IsHome }}<a class="archive" href="/#posts">All posts</a>{{ end }}
+      <button hidden id="shuffle" data-links="{{ range site.RegularPages }}{{ .RelPermalink }} {{ end }}" aria-label="Random post" title="Random post">{{ partial "icon.html" "shuffle" }} <span>Random post</span></button>
+      <a href="/rss.xml" aria-label="RSS feed" title="RSS feed">{{ partial "icon.html" "rss" }}<span>RSS</span></a>
+      <button hidden id="theme" aria-label="Dark mode" aria-pressed="false">{{ partial "icon.html" "moon" }}{{ partial "icon.html" "sun" }}</button>
+    </nav>
+  </header>
+  <main id="content">{{ block "main" . }}{{ end }}</main>
+  <footer>
+    <span>© {{ now.Year }} <a href="{{ site.Params.website }}">{{ site.Params.author }}</a></span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+</body>
+</html>

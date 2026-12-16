@@ -1,0 +1,14 @@
+{{ define "main" }}
+  <article class="story">
+    <header>
+      {{ partial "metadata.html" . }}
+      <h1 lang="{{ .Params.language | default "en" }}">{{ .Title }}</h1>
+      <a class="byline" href="{{ site.Params.website }}">by {{ site.Params.author }}</a>
+    </header>
+    <div class="body" lang="{{ .Params.language | default "en" }}">{{ .Content }}</div>
+    <nav aria-label="Other posts">
+      {{ with .Prev }}<a href="{{ .RelPermalink }}" rel="prev"><span>← Older post</span><strong lang="{{ .Params.language | default "en" }}">{{ .Title }}</strong></a>{{ end }}
+      {{ with .Next }}<a href="{{ .RelPermalink }}" rel="next"><span>Newer post →</span><strong lang="{{ .Params.language | default "en" }}">{{ .Title }}</strong></a>{{ end }}
+    </nav>
+  </article>
+{{ end }}

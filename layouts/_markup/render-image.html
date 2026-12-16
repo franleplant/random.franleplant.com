@@ -1,0 +1,9 @@
+{{- $image := .Page.Resources.Get (strings.TrimPrefix "./" .Destination) -}}
+{{- if $image -}}
+  {{- $display := $image.Fit "1440x1800 webp q86" -}}
+  <a href="{{ $image.RelPermalink }}"><img src="{{ $display.RelPermalink }}" width="{{ $display.Width }}" height="{{ $display.Height }}" alt="{{ $.PlainText }}" loading="lazy"></a>
+{{- else if (urls.Parse .Destination).IsAbs -}}
+  <img src="{{ .Destination }}" alt="{{ .PlainText }}" loading="lazy">
+{{- else -}}
+  {{ errorf "Missing image %q in %s" .Destination .Page.File.Path }}
+{{- end -}}

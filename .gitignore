@@ -1,0 +1,7 @@
+/public/
+/resources/
+/.hugo_build.lock
+/.wrangler/
+/.cloudflare/
+.DS_Store
+/.bin/

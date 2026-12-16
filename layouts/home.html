@@ -1,0 +1,45 @@
+{{ define "main" }}
+  <div class="masthead">
+    <div>
+      <h1>Random <i>Leplants</i></h1>
+      <p>{{ site.Params.description }}</p>
+      <p lang="es"><i>{{ site.Params.descriptionES }}</i></p>
+    </div>
+    <img class="print" src="/art/lotus.webp" width="1080" height="720" alt="" fetchpriority="high">
+  </div>
+  <section id="posts" aria-label="Posts">
+    <div class="toolbar">
+      <div role="group" aria-label="Filter by language" class="filters" hidden>
+        <button data-filter="all" aria-pressed="true">All posts</button>
+        <button data-filter="en" aria-pressed="false">English</button>
+        <button data-filter="es" aria-pressed="false" lang="es">Español</button>
+      </div>
+      <div role="group" aria-label="Layout" class="views" hidden>
+        <button data-layout="list" aria-label="List view" aria-pressed="true" title="List view">{{ partial "icon.html" "list" }}</button>
+        <button data-layout="grid" aria-label="Grid view" aria-pressed="false" title="Grid view">{{ partial "icon.html" "grid" }}</button>
+      </div>
+    </div>
+    <div class="entries" aria-live="polite">
+      {{ range site.RegularPages.ByDate.Reverse }}
+        <article data-language="{{ .Params.language | default "en" }}">
+          <a href="{{ .RelPermalink }}">
+            {{ with index (.Resources.ByType "image") 0 }}
+              {{ if eq .Name "illustration.webp" }}
+                <img class="thumb print" src="{{ .RelPermalink }}" alt="" width="540" height="360">
+              {{ else }}
+                {{ $thumb := .Fill "660x440 Center webp q82" }}
+                <img class="thumb" src="{{ $thumb.RelPermalink }}" alt="" width="660" height="440" loading="lazy">
+              {{ end }}
+            {{ end }}
+            <div class="preview">
+              {{ partial "metadata.html" . }}
+              <h2 lang="{{ .Params.language | default "en" }}">{{ .Title }}</h2>
+              <p lang="{{ .Params.language | default "en" }}">{{ .Description | default (.Plain | htmlUnescape | truncate 138) }}</p>
+            </div>
+            {{ partial "icon.html" "arrow" }}
+          </a>
+        </article>
+      {{ end }}
+    </div>
+  </section>
+{{ end }}
